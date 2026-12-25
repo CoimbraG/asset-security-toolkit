@@ -89,6 +89,8 @@ test("credencial no código é apontada sem ser reproduzida", () => {
   const f = analyzeSource(`local key = "${fake}"`).findings.find(x => x.rule === "secret");
   assert.strictEqual(f.sev, "HIGH_RISK");
   assert.ok(!JSON.stringify(f).includes(fake));
+  assert.ok(rules(`local u = "https://example.com/?key=${fake}"`).some(r => r[0] === "secret"));
+  assert.deepStrictEqual(rules(`-- ${"Ab9".repeat(30)}${fake}${"x/9".repeat(30)}`), [], "coincidência dentro de dados codificados");
 });
 
 test("arquivo .luau solto usa as mesmas regras", () => {
