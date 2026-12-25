@@ -1,0 +1,16 @@
+{
+  "name": "asset-security-toolkit",
+  "version": "1.0.0",
+  "description": "Auditoria estática e offline de assets Roblox: backdoors, conteúdo, integridade e licença",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "bin": {
+    "asset-security": "bin/asset-security.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
